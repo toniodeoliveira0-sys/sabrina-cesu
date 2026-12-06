@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NADIL Sabrina — Auxiliaire de vie indépendante (CESU) | Wasquehal &amp; Marcq-en-Barœul</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#1B4965',
+            brandDark: '#103146',
+            accent: '#2A9D8F',
+            surface: '#F7F9FB',
+            ink: '#103146',
+            muted: '#526071'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-ink antialiased selection:bg-accent/20 selection:text-brandDark">
+
+  <!-- En-tête minimaliste -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#accueil" class="flex items-center gap-3 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-brand text-white font-semibold text-sm flex items-center justify-center shrink-0">
+          NS
+        </span>
+        <span class="font-semibold text-sm sm:text-base text-ink truncate">
+          NADIL Sabrina — Auxiliaire de vie (CESU)
+        </span>
+      </a>
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+        <a href="#prestations" class="hover:text-brand transition">Prestations</a>
+        <a href="#parcours" class="hover:text-brand transition">Parcours &amp; CV</a>
+        <a href="#simulateur-cesu" class="hover:text-brand transition">Simulateur CESU</a>
+        <a href="#contact" class="hover:text-brand transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <!-- Section d'accroche avec cadre photo ovale -->
+    <section class="bg-white border-b border-slate-200 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 text-teal-900 text-xs font-semibold">
+            <span>Emploi direct CESU • Tarif de base : 18 €/heure</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-ink leading-tight">
+            Un accompagnement humain et fiable à domicile, en collaboration avec d’autres auxiliaires pour assurer la continuité du service
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            NADIL Sabrina accompagne au quotidien les personnes âgées ou en perte d’autonomie à
+            <strong>Wasquehal</strong>, <strong>Marcq-en-Barœul et alentours</strong>, en emploi direct
+            <strong>CESU</strong> à <strong>18 €/heure</strong>, en collaboration avec d’autres auxiliaires afin de garantir la continuité du service.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-brand hover:bg-brandDark text-white text-sm font-semibold transition">
+              Demander un échange
+            </a>
+            <a href="#simulateur-cesu" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-ink border border-slate-300 text-sm font-semibold transition">
+              Simuler le coût CESU (18 €/h)
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-muted pt-1">
+            Secteur : Wasquehal, Marcq-en-Barœul et alentours • Tarif : 18 €/h en emploi direct CESU
+          </p>
+        </div>
+
+        <!-- Cadre photo ovale avec chargement local optionnel -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-56 h-72 sm:w-64 sm:h-80 rounded-[50%] overflow-hidden border-4 border-white shadow-md bg-slate-100 ring-1 ring-slate-200 flex items-center justify-center">
+            <img
+              id="photo-sabrina"
+              src="photo-sabrina.jpg.jpg"
+              alt="NADIL Sabrina — Auxiliaire de vie indépendante"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');"
+            />
+            <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center px-6 text-slate-600">
+              <div class="w-16 h-16 rounded-full bg-brand/10 text-brand font-bold text-xl flex items-center justify-center mb-3">
+                NS
+              </div>
+              <p class="font-semibold text-ink text-sm">NADIL Sabrina</p>
+              <p class="text-xs text-muted mt-1">Auxiliaire de vie • CESU</p>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-col items-center gap-1.5">
+            <label for="upload-photo" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-ink text-xs font-medium transition">
+              <span>Choisir / prévisualiser une photo</span>
+            </label>
+            <input id="upload-photo" type="file" accept="image/*" class="hidden" />
+            <span class="text-[11px] text-muted">Wasquehal, Marcq-en-Barœul et alentours</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prestations essentielles -->
+    <section id="prestations" class="py-14 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="mb-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent">Prestations à domicile</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">Un soutien clair au quotidien — 18 €/heure</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+            <h3 class="text-lg font-semibold text-ink">Aide au quotidien &amp; présence</h3>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>• Aide au lever, coucher et déplacements</li>
+              <li>• Aide à la toilette, l’habillage et aux repas</li>
+              <li>• Surveillance de nuit et présence rassurante</li>
+            </ul>
+          </article>
+
+          <article class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+            <h3 class="text-lg font-semibold text-ink">Entretien du cadre de vie</h3>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>• Entretien courant du logement et du linge</li>
+              <li>• Aide administrative du quotidien</li>
+              <li>• Attention portée au confort et à la sécurité</li>
+            </ul>
+          </article>
+
+          <article class="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
+            <h3 class="text-lg font-semibold text-ink">Continuité &amp; cadre CESU</h3>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>• Collaboration avec d’autres auxiliaires pour la continuité du service</li>
+              <li>• Tarif horaire de base : 18 €/heure net en emploi direct</li>
+              <li>• Déclaration simplifiée via le CESU</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours, formations acquises et expériences professionnelles (CV) -->
+    <section id="parcours" class="bg-white py-14 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5 space-y-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-accent">Parcours &amp; CV</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-1">Expériences professionnelles, formations et certifications</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Expériences professionnelles -->
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="text-lg font-bold text-ink">Expériences professionnelles</h3>
+
+            <div class="rounded-xl border border-slate-200 bg-surface p-5 space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-semibold text-ink">Auxiliaire de vie</p>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-900">
+                  Septembre 2016 - Aujourd'hui
+                </span>
+              </div>
+              <p class="text-sm font-medium text-brand">Employeur : Petits-fils Marcq-en-Barœul - Wasquehal (59)</p>
+              <p class="text-sm text-muted">
+                Surveillance de nuit, aide à la toilette, aide au repas, entretien du logement.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-surface p-5 space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-semibold text-ink">Assistante de vie aux familles</p>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-800">
+                  Février 2007 - Février 2015
+                </span>
+              </div>
+              <p class="text-sm font-medium text-brand">Employeurs : Particuliers employeurs CESU - Villeneuve-d'Ascq (59)</p>
+              <p class="text-sm text-muted">
+                Aide à la toilette, entretien du logement, aide administrative, soins.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-surface p-5 space-y-1.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <p class="font-semibold text-ink">Auxiliaire de vie stagiaire</p>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-800">
+                  Mars 2007
+                </span>
+              </div>
+              <p class="text-sm font-medium text-brand">Structure d’accueil : LA BELLE EPOQUE - Mouvaux (59)</p>
+              <p class="text-sm text-muted">
+                Stage pratique d’accompagnement auprès des personnes âgées.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formations acquises, certifications & licences -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-ink">Formations acquises</h3>
+              <div class="rounded-xl border border-slate-200 bg-surface p-5 space-y-3 text-sm">
+                <div>
+                  <p class="font-semibold text-ink">Aide à la personne (ADVF)</p>
+                  <p class="text-muted">Afpa - Roubaix (59)</p>
+                </div>
+                <div class="pt-2 border-t border-slate-200">
+                  <p class="font-semibold text-ink">Aide à la personne (ADVF)</p>
+                  <p class="text-muted">Lycée Turgot - Afpa Roubaix - Wasquehal (59)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-lg font-bold text-ink">Certifications &amp; licences</h3>
+              <div class="rounded-xl border border-slate-200 bg-surface p-5 space-y-2.5 text-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-ink">AFGSU</span>
+                  <span class="text-xs font-medium text-muted">juin 2026 - aujourd'hui</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                  <span class="font-semibold text-ink">ADVF</span>
+                  <span class="text-xs font-medium text-muted">Certification professionnelle</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                  <span class="font-semibold text-ink">Permis B</span>
+                  <span class="text-xs font-medium text-muted">Déplacements secteur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulateur d'impôts / crédit d'impôt CESU -->
+    <section id="simulateur-cesu" class="py-14 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-accent">Simulation fiscale CESU</p>
+            <h2 class="text-2xl font-bold text-ink">Simulateur de crédit d’impôt CESU (50 %)</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Calculez une estimation indicative à partir du tarif horaire de base de <strong>18 €/heure</strong> en emploi direct CESU (hors cotisations sociales éventuelles de l’employeur et sous réserve des conditions légales du crédit d’impôt de 50 %).
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between text-sm">
+                <label for="heures-range" class="font-semibold text-ink">Nombre d’heures :</label>
+                <span id="heures-label" class="font-bold text-brand">6 h / semaine</span>
+              </div>
+              <input id="heures-range" type="range" min="1" max="30" step="1" value="6" class="w-full accent-accent cursor-pointer" />
+              <div class="flex gap-2 pt-1">
+                <button type="button" id="mode-semaine" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand text-white">
+                  Par semaine
+                </button>
+                <button type="button" id="mode-mois" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-ink hover:bg-slate-200">
+                  Par mois (× 4,33)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-xl bg-surface border border-slate-200 p-4">
+              <p class="text-xs text-muted">Tarif horaire : 18 €/h</p>
+              <p id="cout-base" class="text-xl font-bold text-ink mt-1">108,00 €</p>
+              <p class="text-[11px] text-muted mt-1">Base horaire estimée</p>
+            </div>
+
+            <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-4">
+              <p class="text-xs text-teal-900 font-medium">Crédit d’impôt (50 %)</p>
+              <p id="credit-impot" class="text-xl font-bold text-teal-800 mt-1">- 54,00 €</p>
+              <p class="text-[11px] text-teal-900/80 mt-1">Avantage fiscal indicatif</p>
+            </div>
+
+            <div class="rounded-xl bg-brand text-white p-4">
+              <p class="text-xs text-slate-200">Reste à charge estimé</p>
+              <p id="reste-charge" class="text-xl font-bold mt-1">54,00 €</p>
+              <p class="text-[11px] text-slate-200 mt-1">Après crédit d’impôt 50 %</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone d'intervention & Contact -->
+    <section id="contact" class="py-14">
+      <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 space-y-4">
+          <h2 class="text-xl font-bold text-ink">Zone d’intervention &amp; contact</h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Accompagnement à domicile sur <strong>Wasquehal</strong>, <strong>Marcq-en-Barœul et alentours</strong>, en emploi direct <strong>CESU</strong> à <strong>18 €/heure</strong>, avec continuité assurée en collaboration avec d’autres auxiliaires.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-ink">Wasquehal</span>
+            <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-ink">Marcq-en-Barœul</span>
+            <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-ink">Alentours</span>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-1.5 text-sm">
+            <p class="font-semibold text-ink">NADIL Sabrina</p>
+            <p class="text-muted">Téléphone : <a href="tel:+33652846602" class="text-brand font-medium hover:underline">+33 6 52 84 66 02</a></p>
+            <p class="text-muted">E-mail : <a href="mailto:sabrina.nadik@gmail.com" class="text-brand font-medium hover:underline">sabrina.nadik@gmail.com</a></p>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 space-y-4">
+          <h3 class="text-xl font-bold text-ink">Écrire à NADIL Sabrina</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nom" class="block text-xs font-semibold text-ink mb-1">Votre nom</label>
+              <input id="nom" type="text" required placeholder="Ex. Famille Dupont" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label for="commune" class="block text-xs font-semibold text-ink mb-1">Commune</label>
+              <select id="commune" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand">
+                <option value="Wasquehal">Wasquehal</option>
+                <option value="Marcq-en-Barœul">Marcq-en-Barœul</option>
+                <option value="Alentours">Alentours</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-semibold text-ink mb-1">Besoin d’accompagnement et disponibilités</label>
+            <textarea id="message" rows="4" required placeholder="Précisez vos besoins (aide au quotidien, repas, entretien, nuit, horaires souhaités)..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-accent hover:opacity-95 text-white text-sm font-semibold transition cursor-pointer">
+              Préparer l’e-mail
+            </button>
+            <span id="form-feedback" class="text-xs text-muted"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mentions légales discrètes en tout petit en bas de page -->
+  <footer class="bg-brandDark text-slate-300 py-4 px-5">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] leading-relaxed text-slate-400">
+      <span>NADIL Sabrina — Emploi direct CESU • Wasquehal, Marcq-en-Barœul et alentours</span>
+      <span>Mentions légales &amp; RGPD : Éditrice NADIL Sabrina • Contact : sabrina.nadik@gmail.com • Données utilisées uniquement pour répondre aux demandes (12 mois max)</span>
+    </div>
+  </footer>
+
+  <script>
+    // Prévisualisation locale de la photo dans le cadre ovale
+    const uploadInput = document.getElementById('upload-photo');
+    const photoImg = document.getElementById('photo-sabrina');
+    const photoFallback = document.getElementById('photo-fallback');
+
+    uploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        photoImg.src = ev.target.result;
+        photoImg.style.display = 'block';
+        photoFallback.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Simulateur CESU basé sur 18 €/h et crédit d'impôt de 50 %
+    const TARIF_HORAIRE = 18;
+    const CREDIT_IMPOT = 0.5;
+    const FACTEUR_MOIS = 4.33;
+
+    let mode = 'semaine';
+    const rangeEl = document.getElementById('heures-range');
+    const heuresLabel = document.getElementById('heures-label');
+    const btnSemaine = document.getElementById('mode-semaine');
+    const btnMois = document.getElementById('mode-mois');
+    const coutBaseEl = document.getElementById('cout-base');
+    const creditImpotEl = document.getElementById('credit-impot');
+    const resteChargeEl = document.getElementById('reste-charge');
+
+    function formatEur(val) {
+      return val.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function updateSimulateur() {
+      const heuresSaisie = Number(rangeEl.value || 1);
+      const heuresEffectives = mode === 'mois' ? heuresSaisie * FACTEUR_MOIS : heuresSaisie;
+      const brut = heuresEffectives * TARIF_HORAIRE;
+      const credit = brut * CREDIT_IMPOT;
+      const net = brut - credit;
+
+      heuresLabel.textContent = mode === 'mois'
+        ? `${heuresSaisie} h / semaine (~${Math.round(heuresEffectives)} h / mois)`
+        : `${heuresSaisie} h / semaine`;
+
+      coutBaseEl.textContent = formatEur(brut);
+      creditImpotEl.textContent = '- ' + formatEur(credit);
+      resteChargeEl.textContent = formatEur(net);
+    }
+
+    btnSemaine.addEventListener('click', () => {
+      mode = 'semaine';
+      btnSemaine.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand text-white';
+      btnMois.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-ink hover:bg-slate-200';
+      updateSimulateur();
+    });
+
+    btnMois.addEventListener('click', () => {
+      mode = 'mois';
+      btnMois.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand text-white';
+      btnSemaine.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-ink hover:bg-slate-200';
+      updateSimulateur();
+    });
+
+    rangeEl.addEventListener('input', updateSimulateur);
+    updateSimulateur();
+
+    // Préparation d'un e-mail prérempli vers sabrina.nadik@gmail.com
+    const formEl = document.getElementById('contact-form');
+    const feedbackEl = document.getElementById('form-feedback');
+
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nom = document.getElementById('nom').value.trim();
+      const commune = document.getElementById('commune').value;
+      const msg = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Demande d'accompagnement CESU - ${commune}`);
+      const body = encodeURIComponent(
+        `Bonjour NADIL Sabrina,
+
+Je me présente : ${nom}
+Commune : ${commune}
+
+Message :
+${msg}`
+      );
+
+      window.location.href = `mailto:sabrina.nadik@gmail.com?subject=${subject}&body=${body}`;
+      feedbackEl.textContent = 'Votre messagerie va s’ouvrir avec le message prérempli.';
+    });
+  </script>
+</body>
+</html>
