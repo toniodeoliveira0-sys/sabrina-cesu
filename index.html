@@ -80,7 +80,7 @@
           </p>
         </div>
 
-        <!-- Cadre photo ovale avec chargement local optionnel -->
+        <!-- Cadre photo ovale -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-56 h-72 sm:w-64 sm:h-80 rounded-[50%] overflow-hidden border-4 border-white shadow-md bg-slate-100 ring-1 ring-slate-200 flex items-center justify-center">
             <img
@@ -99,11 +99,7 @@
             </div>
           </div>
 
-          <div class="mt-4 flex flex-col items-center gap-1.5">
-            <label for="upload-photo" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-ink text-xs font-medium transition">
-              <span>Choisir / prévisualiser une photo</span>
-            </label>
-            <input id="upload-photo" type="file" accept="image/*" class="hidden" />
+          <div class="mt-4 flex flex-col items-center">
             <span class="text-[11px] text-muted">Wasquehal, Marcq-en-Barœul et alentours</span>
           </div>
         </div>
@@ -316,31 +312,40 @@
         <form id="contact-form" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 space-y-4">
           <h3 class="text-xl font-bold text-ink">Écrire à NADIL Sabrina</h3>
 
+          <input type="hidden" name="access_key" value="82a9f59f-c392-4cde-9672-e9a9e06d67bc" />
+          <input type="hidden" name="subject" value="Nouvelle demande CESU — Site NADIL Sabrina" />
+          <input type="hidden" name="from_name" value="Carte de visite CESU" />
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="nom" class="block text-xs font-semibold text-ink mb-1">Votre nom</label>
-              <input id="nom" type="text" required placeholder="Ex. Famille Dupont" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand" />
+              <input id="nom" name="nom" type="text" required placeholder="Ex. Famille Dupont" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand" />
             </div>
             <div>
-              <label for="commune" class="block text-xs font-semibold text-ink mb-1">Commune</label>
-              <select id="commune" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand">
-                <option value="Wasquehal">Wasquehal</option>
-                <option value="Marcq-en-Barœul">Marcq-en-Barœul</option>
-                <option value="Alentours">Alentours</option>
-              </select>
+              <label for="contact-client" class="block text-xs font-semibold text-ink mb-1">Votre e-mail ou téléphone</label>
+              <input id="contact-client" name="contact_client" type="text" required placeholder="Ex. 06 12 34 56 78 ou nom@mail.fr" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand" />
             </div>
           </div>
 
           <div>
+            <label for="commune" class="block text-xs font-semibold text-ink mb-1">Commune</label>
+            <select id="commune" name="commune" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand">
+              <option value="Wasquehal">Wasquehal</option>
+              <option value="Marcq-en-Barœul">Marcq-en-Barœul</option>
+              <option value="Alentours">Alentours</option>
+            </select>
+          </div>
+
+          <div>
             <label for="message" class="block text-xs font-semibold text-ink mb-1">Besoin d’accompagnement et disponibilités</label>
-            <textarea id="message" rows="4" required placeholder="Précisez vos besoins (aide au quotidien, repas, entretien, nuit, horaires souhaités)..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand"></textarea>
+            <textarea id="message" name="message" rows="4" required placeholder="Précisez vos besoins (aide au quotidien, repas, entretien, nuit, horaires souhaités)..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-slate-300 text-sm text-ink focus:outline-none focus:border-brand"></textarea>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="submit" class="px-5 py-2.5 rounded-lg bg-accent hover:opacity-95 text-white text-sm font-semibold transition cursor-pointer">
-              Préparer l’e-mail
+            <button id="submit-btn" type="submit" class="px-5 py-2.5 rounded-lg bg-accent hover:opacity-95 text-white text-sm font-semibold transition cursor-pointer">
+              Envoyer ma demande
             </button>
-            <span id="form-feedback" class="text-xs text-muted"></span>
+            <span id="form-feedback" class="text-xs font-medium text-muted"></span>
           </div>
         </form>
       </div>
@@ -356,23 +361,6 @@
   </footer>
 
   <script>
-    // Prévisualisation locale de la photo dans le cadre ovale
-    const uploadInput = document.getElementById('upload-photo');
-    const photoImg = document.getElementById('photo-sabrina');
-    const photoFallback = document.getElementById('photo-fallback');
-
-    uploadInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        photoImg.src = ev.target.result;
-        photoImg.style.display = 'block';
-        photoFallback.classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    });
-
     // Simulateur CESU basé sur 18 €/h et crédit d'impôt de 50 %
     const TARIF_HORAIRE = 18;
     const CREDIT_IMPOT = 0.5;
@@ -424,29 +412,42 @@
     rangeEl.addEventListener('input', updateSimulateur);
     updateSimulateur();
 
-    // Préparation d'un e-mail prérempli vers sabrina.nadik@gmail.com
+    // Envoi direct du formulaire via Web3Forms sans ouvrir Outlook
     const formEl = document.getElementById('contact-form');
     const feedbackEl = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
 
-    formEl.addEventListener('submit', (e) => {
+    formEl.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nom = document.getElementById('nom').value.trim();
-      const commune = document.getElementById('commune').value;
-      const msg = document.getElementById('message').value.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+      feedbackEl.className = 'text-xs font-medium text-muted';
+      feedbackEl.textContent = 'Transmission de votre demande...';
 
-      const subject = encodeURIComponent(`Demande d'accompagnement CESU - ${commune}`);
-      const body = encodeURIComponent(
-        `Bonjour NADIL Sabrina,
+      const formData = new FormData(formEl);
 
-Je me présente : ${nom}
-Commune : ${commune}
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
 
-Message :
-${msg}`
-      );
-
-      window.location.href = `mailto:sabrina.nadik@gmail.com?subject=${subject}&body=${body}`;
-      feedbackEl.textContent = 'Votre messagerie va s’ouvrir avec le message prérempli.';
+        if (data.success) {
+          feedbackEl.className = 'text-xs font-semibold text-teal-800';
+          feedbackEl.textContent = 'Votre message a bien été envoyé à NADIL Sabrina.';
+          formEl.reset();
+        } else {
+          feedbackEl.className = 'text-xs font-semibold text-red-700';
+          feedbackEl.textContent = 'Échec de l’envoi. Merci d’appeler au 06 52 84 66 02.';
+        }
+      } catch (err) {
+        feedbackEl.className = 'text-xs font-semibold text-red-700';
+        feedbackEl.textContent = 'Erreur réseau. Merci d’appeler au 06 52 84 66 02.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer ma demande';
+      }
     });
   </script>
 </body>
